@@ -51,6 +51,19 @@ Fork it and swap the list. Everything lives at the top of the `<script>` in `ind
   dish icon.
 - `HOODS`, `XY` and `POS`: neighborhood names, rough distances from home, and positions on the map.
 
+## Publishing
+
+The live copy is served from the [`xlt.pw`](https://github.com/xaviertorgerson/xlt.pw) repo, which
+only hosts it. This repo is where the page is developed. To publish a change:
+
+```sh
+cp index.html og.png ../xlt.pw/downtown-101/
+cd ../xlt.pw && git checkout -b downtown-101-sync && git add downtown-101 \
+  && git commit -m "downtown-101: sync with the downtown-101 repo" && git push -u origin downtown-101-sync
+```
+
+Then open a pull request to `main`. GitHub Pages publishes it about a minute after the merge.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
