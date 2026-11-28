@@ -1,7 +1,7 @@
 // Rewrites the two generated blocks in index.html from the list in its script:
 // the plain HTML copy of the list inside <main> (what a reader without JavaScript,
 // a search engine or an AI crawler gets) and the schema.org ItemList in <head>.
-// Run after changing the list: node tools/static.mjs
+// Run after changing the list: node tools/static.mjs (add --check to only verify).
 import { readFileSync, writeFileSync } from "node:fs";
 const file = new URL("../index.html", import.meta.url);
 let html = readFileSync(file, "utf8");
@@ -42,5 +42,10 @@ const swap = (name, body) => {
 };
 swap("plain", out);
 swap("ld", '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>");
-writeFileSync(file, html);
-console.log("wrote " + P.length + " places");
+if (process.argv.includes("--check")) {
+  if (html !== readFileSync(file, "utf8")) { console.error("index.html is stale: run node tools/static.mjs"); process.exit(1); }
+  console.log("up to date");
+} else {
+  writeFileSync(file, html);
+  console.log("wrote " + P.length + " places");
+}
