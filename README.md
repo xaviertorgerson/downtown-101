@@ -1,0 +1,56 @@
+# Downtown 101
+
+A checklist of 101 places to eat in downtown Manhattan. My girlfriend and I are working through it;
+you're welcome to use it too.
+
+**Live:** https://xlt.pw/downtown-101/
+
+![Downtown 101](og.png)
+
+## Why it exists
+
+Every "best restaurants" list is either 20 places you've already heard of or 500 you'll never get
+to. 101 is small enough to finish and big enough that cutting hurt. No tasting menus, and nothing
+you have to book a month out.
+
+## How the list was made
+
+- It's anchored on SoHo, and everything is judged from there: what's around the corner, what's a
+  walk, what's worth the train.
+- Places were picked on their standing with longtime locals, not on review counts.
+- It was researched and argued over with Claude across one long afternoon, then cut from about 125
+  places down to 101. The thirteen that just missed are named at the bottom of the page.
+
+## What to trust
+
+- Every place was open on November 27, 2026.
+- Hours, signature dishes and some background details haven't been checked against each
+  restaurant. Confirm before a long trip.
+- The star ratings are opinions.
+
+## How it works
+
+One HTML file. No build step, no dependencies beyond three web fonts, no tracking.
+
+- Fill in a ring when you've eaten somewhere. It stamps the date and lets you add a note and a
+  heart.
+- **Map**, **Cuisines**, **Our notes** and **Stats** are other views of the same list.
+- Ticks and notes are saved in your browser's `localStorage`. Nothing is sent anywhere, and nothing
+  syncs between devices.
+
+To run it, open `index.html` in a browser.
+
+## Make your own
+
+Fork it and swap the list. Everything lives at the top of the `<script>` in `index.html`:
+
+- `SECS` and `INTRO`: the ten sections and their one-line notes.
+- `P`: one row per place, in this order: name, section, neighborhood, price (1 to 4), stars
+  (1 to 3), where the cooking comes from, tags, why go, what to order, how to get in.
+- `MEAL` and `EMO`: one entry per place, in the same order as `P`, for which meals it suits and its
+  dish icon.
+- `HOODS`, `XY` and `POS`: neighborhood names, rough distances from home, and positions on the map.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
