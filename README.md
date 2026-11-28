@@ -61,6 +61,16 @@ Fork it and swap the list. Everything lives at the top of the `<script>` in `ind
 order and why it beats something already on the list. The list stays at 101, so every addition
 needs a cut.
 
+## After changing the list
+
+The list lives in the script at the bottom of `index.html`. The same file also carries a plain HTML
+copy of it inside `<main>` and a schema.org `ItemList` in `<head>`, so the page reads without
+JavaScript and search engines see all 101 places. Both are generated; rewrite them with:
+
+```sh
+node tools/static.mjs
+```
+
 ## Publishing
 
 The live copy is served from the [`xlt.pw`](https://github.com/xaviertorgerson/xlt.pw) repo, which
