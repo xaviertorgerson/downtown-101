@@ -32,11 +32,15 @@ you have to book a month out.
 
 One HTML file. No build step, no dependencies beyond three web fonts, no tracking.
 
-- Fill in a ring when you've eaten somewhere. It stamps the date and lets you add a note and a
-  heart.
+- Fill in a ring when you've eaten somewhere. It stamps the date and opens one slim line: a note,
+  a verdict (skip it, solid, loved it) and photos.
+- Notes are read for two things. A score written as `8/10` or `4/5` is picked out, and so is what
+  you ate if you write "had the ...". Both show as tags and feed the stats.
+- Photos are shrunk in the browser and kept in IndexedDB, up to four a place. The latest ones show
+  on the poster.
 - **Map**, **Cuisines**, **Our notes** and **Stats** are other views of the same list.
-- Ticks and notes are saved in your browser's `localStorage`. Nothing is sent anywhere, and nothing
-  syncs between devices.
+- Ticks and notes are saved in your browser's `localStorage`, photos in IndexedDB. Nothing is sent
+  anywhere, and nothing syncs between devices.
 
 To run it, open `index.html` in a browser.
 
@@ -50,6 +54,12 @@ Fork it and swap the list. Everything lives at the top of the `<script>` in `ind
 - `MEAL` and `EMO`: one entry per place, in the same order as `P`, for which meals it suits and its
   dish icon.
 - `HOODS`, `XY` and `POS`: neighborhood names, rough distances from home, and positions on the map.
+
+## Suggest a place
+
+[Open an issue](https://github.com/xaviertorgerson/downtown-101/issues/new) with the place, what to
+order and why it beats something already on the list. The list stays at 101, so every addition
+needs a cut.
 
 ## Publishing
 
